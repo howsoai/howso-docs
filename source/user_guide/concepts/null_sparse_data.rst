@@ -77,14 +77,13 @@ large percentages of the data are replaced with missing values.
 Outputting Missing Values
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 In order to output missing values, the ``allow_null`` feature attribute must be set in the ``bounds`` of that feature.  If this is set, both
-discriminative and generative :meth:`~Trainee.react` s can output missing values.  This can be set using :func:`~howso.utilities.infer_../basics/feature_attributes`.
+discriminative and generative :meth:`~Trainee.react` s can output missing values.  When inferring from a DataFrame, :func:`~howso.utilities.infer_feature_attributes`
+sets it to ``True``; you can also set it on the returned feature attributes.
 
 .. code-block:: python
 
-  features = infer_feature_attributes(
-    df,
-    features={"Clump_Thickness": {"bounds": {"allow_null": True}}}
-  )
+  features = infer_feature_attributes(df)
+  features["Clump_Thickness"]["bounds"]["allow_null"] = True
   trainee = Trainee(features=features)
   trainee.train(df)
   trainee.react(contexts=contexts, action_features=action_features)
@@ -95,6 +94,6 @@ API References
 - :py:class:`~Trainee`
 - :py:meth:`Trainee.train`
 - :py:meth:`Trainee.analyze`
-- :func:`howso.utilities.infer_../basics/feature_attributes`
+- :func:`howso.utilities.infer_feature_attributes`
 - :func:`Trainee.react`
 

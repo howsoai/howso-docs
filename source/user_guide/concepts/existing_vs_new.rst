@@ -68,10 +68,10 @@ where are the indexes of the returning dataframe.
     session = trainee.get_sessions()[0]['id']
 
     # See the case indices
-    trainee.get_cases(session='db3ebfc0-0bb3-4b33-b475-7ca7d21267e2')
+    trainee.get_cases(session=session)
 
     # React to the first case in this session
-    case = [(session, 1)]
+    case = [(session, 0)]
 
 Once you have the case(s) in the right format, then they must be passed into the ``case_indices`` parameter.
 Generally, ``leave_case_out`` is set to ``True`` to indicate that this case must be excluded when reacting. This is typically
@@ -84,7 +84,7 @@ desired behavior because we don't want the react to be skewed by an identical ca
     new_result = trainee.react(
         case_indices=case,
         preserve_feature_values=context_features,
-        leave_case_out=True
+        leave_case_out=True,
         action_features=action_features
     )
 

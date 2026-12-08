@@ -66,6 +66,10 @@ Since case importance is a local metric, cases or case indices must be provided 
         test_case[context_features],
         context_features=context_features,
         action_features=action_features,
+        details={
+            'case_robust_prediction_contributions': True,
+            'case_robust_accuracy_contributions': True,
+        }
     )
 
 Results
@@ -74,8 +78,8 @@ The results can be retrieved in the ``details`` section of the results.
 
 .. code-block:: python
 
-    case_prediction_contributions = pd.DataFrame(results['details']['prediction_contributions'][0])
-    case_accuracy_contributions = pd.DataFrame(results['details']['accuracy_contributions'][0])
+    case_prediction_contributions = pd.DataFrame(results['details']['case_robust_prediction_contributions'][0])
+    case_accuracy_contributions = pd.DataFrame(results['details']['case_robust_accuracy_contributions'][0])
 
 
 Complete Code
@@ -109,7 +113,7 @@ The code from all of the steps in this guide is combined below:
 
     trainee.train(df)
 
-    trainee.analyze(context_features=context_features, action_features=action_features)
+    trainee.analyze()
 
     details = {'case_robust_prediction_contributions': True}
 

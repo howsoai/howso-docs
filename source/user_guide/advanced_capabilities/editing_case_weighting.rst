@@ -103,7 +103,7 @@ Adding features to a :class:`~Trainee` can be done with a single call to :meth:`
     trainee.add_feature("gender", default_value="nb", feature_attributes={"type": "nominal"})
 
 
-In this example, we use it to add a nominal feature to each case in the model with a default value of ``"nb"``.  In addition,
+In this example, we use it to add a nominal feature to each case in the Trainee with a default value of ``"nb"``.  In addition,
 features can also be added to only certain cases, or without updating the :class:`~Trainee`'s metadata.  For more information on
 the capabilities of :meth:`~Trainee.add_feature`, see the :ref:`API Reference <../../api_reference/index>`.
 
@@ -125,12 +125,12 @@ weight feature can be used with :meth:`~Trainee.react` and other methods, e.g.:
     trainee.react(contexts, action_features=["target"], use_case_weights=True, weight_feature="my_case_weight")
 
 
-Which will predict ``target`` while using the case weights stored in that feature.  Features which are already in the model may
+Which will predict ``target`` while using the case weights stored in that feature.  Features which are already in the Trainee may
 similarly be used as case weights. For example, the ``fnlwgt`` feature:
 
 .. code-block:: python
 
-    trainee.react(contexts, action_features=["target"], uase_case_weights=True, weight_feature="fnlwgt")
+    trainee.react(contexts, action_features=["target"], use_case_weights=True, weight_feature="fnlwgt")
 
 
 Editing Cases
@@ -163,7 +163,7 @@ Of course, this is a surface-level attempt at addressing bias.  For more informa
 Removing Cases
 ^^^^^^^^^^^^^^
 Using an API that is very similar to that of :meth:`~Trainee.edit_cases`, :meth:`Trainee.remove_cases` can be used to remove cases from the
-model.  If one or more cases are found to be invalid after they have been trained, they can be removed to ensure the model stays up-to-date
+Trainee.  If one or more cases are found to be invalid after they have been trained, they can be removed to ensure the Trainee stays up-to-date
 without needing to train or analyze again.  Let's say that it is discovered that the cases with a ``workclass`` of ``6`` (self-employed, not
 incorporated) were not reported correctly by the dataset creators.  We can remove those cases with the following code:
 
@@ -185,7 +185,7 @@ removal using the ``distribute_weight_feature`` parameter. For example,
 .. code-block:: python
 
     num_workclass_6 = len(df[df.workclass == 6])
-    trainee.remove_cases(num_workclass_6, condition={"workclass": 6}, distribute_weight_feature="my_weight_feature")
+    trainee.remove_cases(num_workclass_6, condition={"workclass": 6}, distribute_weight_feature="my_case_weight")
 
 will remove the cases that satisfy the condition and distribute their weight to their neighbors, allowing cases which are similar
 to increase in importance as these are removed.

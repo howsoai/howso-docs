@@ -14,8 +14,9 @@ Included below are some core concepts and details on how to use them.
 Trainee
 -------
 
-A collection of cases that comprise knowledge. In traditional ML, this is typically referred to as a model, but a
-Trainee may additionally include metadata, parameters, details of feature attributes, and data lineage and provenance.
+A collection of cases that comprise knowledge. A Trainee is closer to a workspace than a traditional ML model: Howso
+predicts from the cases themselves rather than from a fitted model, and a Trainee may additionally include metadata,
+parameters, details of feature attributes, and data lineage and provenance.
 
 .. _feature:
 
@@ -94,9 +95,9 @@ id which is useful for auditability for the lineage and/or provenance of the dat
 Residual
 --------
 
-The mean absolute error between a predicted value and actual value for a prediction which characterizes the model's
-uncertainty. Residuals may be for a given prediction, and expected Residuals may be for a given feature, either
-globally across the entire model or for a particular prediction.
+The mean absolute error between a predicted value and actual value for a prediction which characterizes the
+uncertainty of the trained data. Residuals may be for a given prediction, and expected Residuals may be for a given
+feature, either globally across all of the trained data or for a particular prediction.
 
 .. _pc:
 
@@ -105,9 +106,11 @@ Prediction Contributions (PC)
 
 Prediction contributions is the measured difference between a prediction in an action feature when each feature (Feature Prediction Contributions)
 or case (Case Prediction Contributions) is considered versus not considered. When Feature Prediction Contributions is applied in
-a robust fashion, this is an approximation of the commonly used SHAP feature importance measure. The difference being
-that SHAP is an exact value of a model (which itself is just an approximation of the data) whereas robust contribution is an
-approximation of the feature importance of the relationships expressed in the data.
+a robust fashion, the result is a Banzhaf value, a measure closely related to the commonly used SHAP feature importance
+measure that weights every combination of the other features equally. A further difference is
+that SHAP values explain a fitted model and inherit its biases, whereas robust contributions remove features from queries
+against the trained data itself, so two equally informative correlated features both register as informative. Robust
+contributions are estimated from a random sample of feature combinations rather than computed over every combination.
 
 .. _ac:
 
@@ -121,9 +124,10 @@ or case (Case Accuracy Contributions) is considered versus not considered.
 Robust
 ------
 
-A feature or case contribution that is robust means that it is computed over the power set of possible
-combinations of features or cases, as approximated by a uniform distribution. For prediction contributions, robust means
-it is an approximation to the well-known SHAP values.
+A feature or case contribution that is robust is averaged over combinations of the other features or cases, sampled
+uniformly from the power set so that every combination is equally likely. For feature prediction and accuracy contributions,
+robust means the result estimates a Banzhaf value, which is closely related to the well-known SHAP values but weights every
+combination equally.
 
 .. _relavant_features:
 
@@ -169,21 +173,21 @@ it may happen at each decision, at a certain sampling rate of observations per s
 Analyze
 -------
 
-Evaluate and update uncertainties about the data for use in future queries, as well as tune internal parameters to
-improve performance and accuracy of predictions and analysis.
+Characterize the uncertainties in the data, such as each feature's expected error and how likely each feature is to
+inform the others, and store them as data parameters for use in future predictions and analysis.
 
 - **Targeted**
 
   Most modeling workflows require a set of one or more independent input variables (or features) and output a set of one or more variables that depend on the input. Often, these outputs, which are the
   values you want to generate or predict, are called "target" features. Workflows which predict target features are a type of *targeted*, or supervised, analysis. Howso performs targeted analysis when the user specifies `context features`, or input features, and `action features`, or target features, in the `analyze()` call.
-  When a targeted analysis is specified, Howso specifically optimizes its
-  underlying IBL algorithm to perform well at predicting the action features, enabling excellent model performance and low error predictions.
+  When a targeted analysis is specified, Howso fits its data parameters to predicting those action features.
+  Targeted analysis is rarely needed: it suits a single fixed target with strict accuracy needs, and its parameters serve other targets poorly.
 
 - **Targetless**
 
   In contrast to targeted predictions, because of Howso's data-centric nature, context (input) and action (output/target) features do not need to be specified, and *targetless* analysis can be performed. Targetless
   analysis means that predictions can be made about any features, given the other features; this allows the user to easily predict a variety of features without specifying new inputs and outputs.
-  Howso performs targetless analysis by default for all predictions.
+  Howso performs targetless analysis by default, and it is the right choice for nearly all workflows.
 
 .. _react:
 
@@ -239,8 +243,8 @@ surprisal, we recommend this `wikipedia article <https://en.wikipedia.org/wiki/I
 Familiarity Conviction
 ----------------------
 
-How confident or familiar the Trainee is in some data that it has been trained on, as determined by the KL Divergence
-of how the particular data affects the probability density function of the data. The lower the conviction, the less
+How much adding (or removing) a case changes the probability density function of the trained data, relative to the
+change a typical case makes, as determined by KL Divergence. The lower the conviction, the less
 familiar the system is with the result, so 0.01 corresponds to 'no idea, but this is unusual', 2 corresponds to
 'decently familiar'. Low values can also be used to determine when further training is needed to improve the Trainee's
 ability to provide accurate results.
@@ -250,25 +254,25 @@ ability to provide accurate results.
 Distance Contribution
 ---------------------
 
-The expected total surprisal contribution for a case. How much distance (or knowledge) a case adds to the model where
-the distance is measured in surprisal.
+The expected surprisal of a case given its influential (most similar) cases, measured in nats. A high distance
+contribution means the case is isolated in a sparse region of the data; a low one means it sits in a dense region.
 
 .. _similarity_conviction:
 
 Similarity Conviction
 ---------------------
 
-How similar a case is in distance compared to other cases in the local model. For example, in a uniformly dense model a case
-that is very close to another case will have very high prediction similarity conviction, where a case that is far away
-will have lower prediction similarity conviction. For any given case, this is the ratio of the expected distance
-contribution of the local model divided by the actual case distance contribution.
+How similar a case is in distance compared to other cases in the local area. For example, in uniformly dense data a case
+that is very close to another case will have very high similarity conviction, where a case that is far away
+will have lower similarity conviction. For any given case, this is the ratio of the expected distance
+contribution of its most similar cases divided by the actual case distance contribution.
 
 .. _prediction_residual_conviction:
 
-Prediction Residual Conviction
-------------------------------
+Residual Conviction
+-------------------
 
-The amount of surprisal in the uncertainty of a prediction. This is the ratio of the expected model residual divided by
+The amount of surprisal in the uncertainty of a prediction. This is the ratio of the expected residual divided by
 the computed prediction residual that, due to some unique properties of the underlying uncertainty mathematics, ends up
 being a ratio of surprisal values. Howso computes the prediction residual via approximation by computing the actual
 residuals for the cases in the local area around that prediction.

@@ -5,7 +5,7 @@ Rare Value Preservation
 =======================
 .. topic:: What is covered in this user guide
 
-    In this guide, you will learn how to configure the "preserve_rare_values" feature attribute and how to use it to protect
+    In this guide, you will learn how to configure the "preserve_rare_values" parameter and how to use it to protect
     rare signals in your data.
 
 
@@ -32,34 +32,36 @@ are boosted in mass to be equally or more fairly represented in the context of t
 
 Configuring `preserve_rare_values`
 ----------------------------------
-To offer solutions to these types of problems, :py:meth:`~howso.utilities.infer_feature_attributes` offers a few
-different parameters allowing users to specify the rare values they want preserved and possibly the exact values with
-which to boost their signal based on their use-case.
+To offer solutions to these types of problems, :py:meth:`~howso.utilities.infer_feature_attributes` offers the
+``preserve_rare_values`` parameter, allowing users to specify the rare values they want preserved and possibly the exact values with
+which to boost their signal based on their use-case. Pass ``max_distilled_cases``, the number of cases your data reduction
+targets, alongside it so that the weights are computed for that target.
 
 In the case that you want to protect values of a specific feature but you do not know to what extent, then you should
-use the `preserve_rare_values_map` parameter which takes a map of feature name to list of values to be protected. In
-these cases, the Engine automatically decides how to scale up weights of the relevant cases.
+pass `preserve_rare_values` a map of feature name to list of values to be protected. In
+these cases, the weights of the relevant cases are scaled up automatically, funded by the feature's other values.
 For example:
 
 .. code-block:: python
 
     features = infer_feature_attributes(
         data,
-        preserve_rare_values_map={
+        preserve_rare_values={
             # Protects the "FAIL" value of the "result" feature.
             "result": ["FAIL"],
-        }
+        },
+        max_distilled_cases=50_000,
     )
 
 Alternatively, if you know the exact scale to which you want to scale up the probability mass of a value, then you
-should use the `preserve_rare_values_config` parameter. This parameter allows users to specify the collection of
+can give `preserve_rare_values` a list of value and multiplier entries for a feature. This allows users to specify the collection of
 values that need protection as well as the exact multipliers to use when scaling up the weight of the associated cases.
 
 .. code-block:: python
 
     features = infer_feature_attributes(
         data,
-        preserve_rare_values_config={
+        preserve_rare_values={
             # The feature whose values should be protected
             "result": [
                 {
@@ -70,7 +72,8 @@ values that need protection as well as the exact multipliers to use when scaling
                 },
                 # Other protected values...
             ]
-        }
+        },
+        max_distilled_cases=50_000,
     )
 
 

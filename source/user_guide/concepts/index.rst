@@ -6,7 +6,7 @@ Howso introduces many concepts that may be different compared to standard machin
 
 - :doc:`Reacting to new vs existing data <existing_vs_new>`
 - :doc:`Global vs Local <global_vs_local>`
-- :doc:`Model Performance <model_performance>`
+- :doc:`Prediction Performance <model_performance>`
 - :doc:`Handling Sparse Data <null_sparse_data>`
 - :doc:`Time Series Types <time_series_types>`
 

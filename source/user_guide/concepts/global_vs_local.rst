@@ -45,14 +45,14 @@ called by the :meth:`~Trainee.react_aggregate` method.
 .. code-block:: python
 
     # Getting global prediction contributions
-    feature_robust_prediction_contributions = trainee.react_react_aggregate(
-        action_feature=action_features[0],
+    feature_robust_prediction_contributions = trainee.react_aggregate(
+        feature_influences_action_feature=action_features[0],
         details={"feature_robust_prediction_contributions": True}
     )
 
 Local metrics
 ^^^^^^^^^^^^^
-Local metrics in Howso refers to calculations done using all of the cases available. Local metrics are calculated using the local space of the provided case(s). These cases may either be new cases or existing cases.
+Local metrics in Howso are calculated using the local space of the provided case(s). These cases may either be new cases or existing cases.
 The local space refers to the set of closest cases to the provided case(s). While the exact number of cases that consists of the local space varies depending on several factors, generally it includes at least 30 cases if there is enough cases.
 
 Local metrics are controlled through the ``details`` parameter in :py:meth:`Trainee.react`.
@@ -60,7 +60,7 @@ Local metrics are controlled through the ``details`` parameter in :py:meth:`Trai
 .. code-block:: python
 
     details = {'feature_robust_prediction_contributions' : True}
-    # Getting global prediction contributions
+    # Getting local prediction contributions
     results = trainee.react(
         test_case[context_features],
         context_features=context_features,

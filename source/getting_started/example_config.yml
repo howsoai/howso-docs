@@ -1,8 +1,7 @@
 howso:
   client: howso.direct.HowsoDirectClient
   client_extra_params:
+    default_persist_path: /home/jsmith/howso_trainees
     amalgam:
       arch: arm64_8a
       library_postfix: -st
-    core:
-      persisted_trainees_dir: /home/jsmith/howso_trainees
