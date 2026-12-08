@@ -46,10 +46,9 @@ about intervals within a dataset to make a prediction.
 
 There are two key differences in the Howso Engine basic prediction workflow when dealing with time series and sequential data:
 
-- :func:`howso.utilities.infer_../basics/feature_attributes` must be configured to include time series and sequential data information
+- :func:`howso.utilities.infer_feature_attributes` must be configured to include time series and sequential data information
 
 - Context Features must be specified **after** the data is trained, as the time series context information is calculated during training
-    and must be specified before the `analyze()` call to be utilized in a `react`
 
 
 Task 1 - Infer Feature Attributes
@@ -97,15 +96,16 @@ Task 2 - Make a time series prediction
     action_features = ['target']
     context_features = cases_df.columns.drop(action_features).to_list()
 
-    # Targeted Analysis
-    trainee.analyze(context_features=context_features, action_features=action_features)
+    # Targetless Analysis
+    trainee.analyze()
 
     # Calculate overall error metrics
-    results = trainee.react_react_aggregate(
-        action_feature=action_features[0],
+    results = trainee.react_aggregate(
+        context_features=context_features,
+        action_features=action_features,
         details={'prediction_stats': True}
     )
-    results['target']
+    results.to_dataframe()['target']
 
 
 Task 3 - Forecast a time-series
@@ -122,14 +122,14 @@ Task 3 - Forecast a time-series
             [
                 # A set of cases making up a series
                 ["A", "2000-07-30", 100.0],
-                ["A", "2000-07-31", 105.0]
-                ["A", "2000-08-01", 110.0]
+                ["A", "2000-07-31", 105.0],
+                ["A", "2000-08-01", 110.0],
             ]
         ]
     )
 
     # Displaying the set of cases that forecast the given series
-    print(series_reaction['series'])
+    print(series_reaction['action'])
 
 
 API References

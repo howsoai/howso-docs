@@ -46,7 +46,7 @@ There may be concepts that are new when exploring Howso's engine. This section g
 
 - :doc:`Reacting to existing vs new cases <concepts/existing_vs_new>`
 - :doc:`Global vs local <concepts/global_vs_local>`
-- :doc:`Model Performance <concepts/model_performance>`
+- :doc:`Prediction Performance <concepts/model_performance>`
 - :doc:`Working with Sparse or Null data<concepts/null_sparse_data>`
 
 

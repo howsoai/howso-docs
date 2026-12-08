@@ -44,7 +44,7 @@ By default, Howso Engine loads Trainees from and saves Trainees to your current 
 
 Saving
 ^^^^^^
-Saving Trainees to your local file system can be done using the :meth:`Trainee.save` function. The  :meth:`Trainee.save` function has one optional parameter, ``filename``, which lets the user specify where to save the file and what to name the saved file. The ``filename`` parameter can consist of:
+Saving Trainees to your local file system can be done using the :meth:`Trainee.save` function. The  :meth:`Trainee.save` function has one optional parameter, ``file_path``, which lets the user specify where to save the file and what to name the saved file. The ``file_path`` parameter can consist of:
 
 - **Absolute path** A file path may be an absolute path, optionally with a Trainee filename ending with ``.caml``.
 
@@ -52,7 +52,7 @@ Saving Trainees to your local file system can be done using the :meth:`Trainee.s
 
 - **File name only** Just the trainee filename may be provided, in which case the Trainee will be saved to the default location which is the current working directory.
 
-- **None** If the ``filename`` parameter is not used, then the Trainee will be saved to the default location using the Trainee ID.
+- **None** If the ``file_path`` parameter is not used, then the Trainee will be saved to the default location using the Trainee ID.
 
 .. code-block:: python
 
@@ -63,12 +63,12 @@ Saving Trainees to your local file system can be done using the :meth:`Trainee.s
     trainee.train(df)
 
     # Save the Trainee
-    trainee.save(filepath='example_location/example_trainee.caml')
+    trainee.save(file_path='example_location/example_trainee.caml')
 
 Loading
 ^^^^^^^
 
-The :meth:`howso.engine.load_trainee` function has one parameter, ``filename``, which lets the user specify where to load the file. The ``filename`` parameter can consist of either:
+The :meth:`howso.engine.load_trainee` function has one parameter, ``file_path``, which lets the user specify where to load the file. The ``file_path`` parameter can consist of either:
 
 - **Absolute path** A file path may be an absolute path with a Trainee filename ending with ``.caml``.
 
@@ -98,23 +98,23 @@ When Trainees are saved, a ``.caml`` file and a ``.txt`` version file is saved. 
 Database Operations
 --------------------
 
-As explained earlier, database operations is designed to be used with the Howso Platform, a cloud based service for enterprise users. In this set of operations,
+As explained earlier, database operations is designed to be used with the Howso Platform, a Kubernetes-based deployment for enterprise users. In this set of operations,
 :py:meth:`Trainee.persist` saves the trainee while :py:meth:`Trainee.acquire_resources` then loads the trainee resources back. All of this can be handled using the same Trainee, with the Trainee name used as the identifier behind the scenes to save and load.
 
 .. code-block:: python
 
     with engine.Trainee(name=trainee_name, features=features) as t:
         # Save the trainee.
-        trainee..persist()
+        t.persist()
 
         # Release the trainee resources.
-        trainee..release_resources()
+        t.release_resources()
 
         # Acquire new trainee resources. (Optional, this will happen automatically if the trainee is unavailable.)
-        trainee..acquire_resources()
+        t.acquire_resources()
 
         # Delete the trainee to cleanup.
-        trainee.delete()
+        t.delete()
 
 These methods can be used locally as well, but you do not have control over the exact naming and location of the saved Trainee. File operations are recommended when loading and saving to disk.
 

@@ -64,16 +64,14 @@ We use a small, toy-dataset to demonstrate this functionality where each case re
 
 Declaring a Feature as JSON/YAML
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-When calling :py:meth:`~howso.utilities.infer_feature_attributes`, a feature can be declared as JSON or YAML by setting
+After calling :py:meth:`~howso.utilities.infer_feature_attributes`, a feature can be declared as JSON or YAML by setting
 its ``data_type`` attribute.
 
 .. code-block:: python
     :caption: Replace ``"json"`` with ``"yaml"`` to use YAML for your feature.
 
-    features = infer_../basics/feature_attributes(
-        data,
-        features={"inventory": {"type": "continuous", "data_type": "json"}}
-    )
+    features = infer_feature_attributes(data)
+    features["inventory"].update({"type": "continuous", "data_type": "json"})
 
 Note that the feature's ``type`` attribute is set normally to either ``"continuous"`` or ``"nominal"``.  For ones
 marked as continuous, distance will be computed using a form of edit distance.  Otherwise, the normal nominal distance

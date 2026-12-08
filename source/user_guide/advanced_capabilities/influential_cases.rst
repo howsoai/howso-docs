@@ -108,7 +108,7 @@ Review the results of the details retrieved.
 .. code-block:: python
 
     influential_cases = pd.DataFrame(results['details']['influential_cases'][0])
-    similar_cases = pd.DataFrame(results['details']['similar_cases'][0])
+    similar_cases = pd.DataFrame(results['details']['most_similar_cases'][0])
     boundary_cases = pd.DataFrame(results['details']['boundary_cases'][0])
 
 Combined Code
@@ -139,7 +139,7 @@ Combined Code
     context_features = features.get_names(without=action_features)
 
     # Create a new Trainee, specify features
-     trainee = Trainee(features=features)
+    trainee = Trainee(features=features)
 
     # Train and analyze
     trainee.train(df)

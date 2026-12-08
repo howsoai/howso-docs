@@ -6,7 +6,7 @@ Feature Importance
 .. topic:: What is covered in this user guide
 
     In this guide, you will learn how to compute the feature importance metrics, :ref:`Prediction Contributions (PC) <pc>` and :ref:`Accuracy Contributions (AC) <ac>` from a Trainee. Feature importance metrics
-    provides information about which features are useful for predicting a target or :ref:`action <action_features>` feature. In addition to learning informative metrics about the data and the model, these insights can be used as guidance for further action such as feature selection or feature engineering.
+    provides information about which features are useful for predicting a target or :ref:`action <action_features>` feature. In addition to learning informative metrics about the data, these insights can be used as guidance for further action such as feature selection or feature engineering.
 
 
 Objectives: what you will take away
@@ -53,8 +53,8 @@ Global Feature Importance
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 To get global feature importance metrics, :py:meth:`Trainee.react_aggregate`, is called on a trained and analyzed Trainee. :py:meth:`Trainee.react_aggregate` calls react internally on the cases already trained into the Trainee and calculates the metrics. In this method, the desired metrics can be selected as parameters. These parameters are named individually
 in the ``details`` parameter and setting them to ``True`` will calculate and return the desired metrics. For example, ``feature_robust_accuracy_contributions`` and ``feature_robust_prediction_contributions`` will calculate the robust versions of Accuracy Contributions and Prediction Contributions, while ``feature_full_accuracy_contributions`` and ``feature_full_prediction_contributions`` will calculate the non-robust (full) versions.
-An action feature must be specified. ``feature_influences_action_feature`` is recommended for feature influence metrics such as prediction contributions and accuracy contributions, especially when used in conjunction with retrieving prediction stats, however, ``action_feature`` can be also used as well. ``action_feature`` sets the action feature for both influence metrics and prediction stats. Since often
-only the influence metrics's action feature is intended to be set, ``feature_influences_action_feature`` provides a more precise parameter.
+An action feature must be specified, except with ``feature_robust_accuracy_contributions``, which without one returns a matrix that uses each feature in turn as the action feature. ``feature_influences_action_feature`` sets the action feature for feature influence metrics such as prediction contributions and accuracy contributions. It does not affect prediction stats, whose scored features are
+set by ``action_features``.
 
 .. code-block:: python
 
@@ -89,7 +89,7 @@ and setting them to ``True`` will calculate the desired metrics. Robust calculat
         details=details
     )
 
-In order to retrieve the calculated stats, they can be retrieved from the :py:meth:`Trainee.react` output dictionary. They are stored under the ``explanation`` key under the name of the metric. Whether these metrics are :ref:`robust` or non-robust (full) is determined when the metrics
+In order to retrieve the calculated stats, they can be retrieved from the :py:meth:`Trainee.react` output dictionary. They are stored under the ``details`` key under the name of the metric. Whether these metrics are :ref:`robust` or non-robust (full) is determined when the metrics
 are calculated in :py:meth:`Trainee.react` from the previous step.
 
 .. code-block:: python
@@ -131,7 +131,7 @@ Combined Code
     context_features = features.get_names(without=action_features)
 
     # Create a new Trainee, specify features
-     trainee = Trainee(features=features)
+    trainee = Trainee(features=features)
 
     # Train and analyze
     trainee.train(df)
@@ -161,8 +161,8 @@ Combined Code
         details=details
     )
 
-    feature_robust_prediction_contributions = results['explanation']['feature_robust_prediction_contributions']
-    feature_robust_accuracy_contributions = results['explanation']['feature_robust_accuracy_contributions']
+    feature_robust_prediction_contributions = results['details']['feature_robust_prediction_contributions']
+    feature_robust_accuracy_contributions = results['details']['feature_robust_accuracy_contributions']
 
 API References
 --------------

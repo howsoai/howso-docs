@@ -54,7 +54,7 @@ The simplest case (1 order) of a "rate" feature value derivation is as follows:
 Delta
 -----
 "Delta" is in some ways a special form of rate. The difference is that rather than predicting the *rate* of change,
-the model predicts the absolute change and adds that value to the previous value. The time delta is not part of the
+Howso predicts the absolute change and adds that value to the previous value. The time delta is not part of the
 feature derivation when using "delta". This makes "delta" useful in datasets where the passing of time may
 be unrelated to the change in a feature's values.
 

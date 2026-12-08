@@ -39,9 +39,8 @@ How do I use Infer Feature Attributes?
   3. Pass in any changes as arguments to IFA and run it again. The following
      are some of the common arguments:
 
-     a. Create a **partial feature dictionary** and pass it to the argument
-        ``features``. This is common when specifying the ``type``, for example when
-        a feature is `nominal`.
+     a. Preset feature types with the ``types`` argument. This is common when
+        specifying the ``type``, for example when a feature is `nominal`.
      b. Pass in a dictionary that specifies the correct datetime format using
         ``datetime_feature_formats``.
      c. The exception is specifying the ``bounds``. Edit the dictionary after
@@ -74,7 +73,7 @@ How can I preset **nominal** and **continuous** feature types?
   91334, etc.). IFA may infer these values to be `continuous` and the resulting
   dictionary will include ``min`` and ``max`` bounds. You can edit the `type` to be
   `nominal` post calling IFA, but the `continuous` bounds may cause an issue
-  when reacting to the model. This is why it's often better to use ``types``.
+  when reacting. This is why it's often better to use ``types``.
 
   .. code-block:: python
 
@@ -144,17 +143,14 @@ What are **dependent features**?
 What are **partial features**?
 ------------------------------
 - **Partial features** is a term used to describe a partial dictionary from
-  which IFA builds the rest of the feature mapping. It is also a variable-name
-  passed to the ``features`` argument inside IFA. Below is an example:
+  which IFA builds the rest of the feature mapping. :py:func:`~howso.utilities.infer_feature_attributes`
+  does not accept a ``features`` argument; preset feature types with the ``types`` parameter and make other
+  changes directly to the resultant feature attributes dictionary. Below is an example:
 
   .. code-block:: python
-    # Infer features using DataFrame format
-    partial_features = {'education-num':{'type':'nominal'}, 'age':{'type':'continuous'}}
-    features = infer_feature_attributes(df, features=partial_features)
 
-  **Note:** As of release `2024.10.0`, the ``features`` paramter is deprecated and will be removed
-  in a future release. Please preset feature types with the ``types`` parameter and make other
-  changes directly to the resultant feature attributes dictionary.
+    # Infer features using DataFrame format
+    features = infer_feature_attributes(df, types={'education-num': 'nominal', 'age': 'continuous'})
 
 Derivation Attributes
 ---------------------
@@ -163,8 +159,7 @@ Derived during-training features should have a feature attribute of
 containing the configuration on how to derive the feature.
 
 A ``derive_type`` value is required to define the type of derivation, one of
-[custom](howso.openapi.models.FeatureAutoDeriveOnTrainCustom) or
-[progress](howso.openapi.models.FeatureAutoDeriveOnTrainProgress) is allowed.
+``custom``, ``start``, or ``end`` is allowed.
 Each type has its own attribute set.
 
 Allowed list of operations for ``code`` attributes. All operations use prefix notation:
@@ -212,10 +207,11 @@ Lastly, these bounds can also be set directly through the ``feature_bounds_map``
 
 Nulls and Missing Values
 ^^^^^^^^^^^^^^^^^^^^^^^^
-The feature attributes map produced by :py:func:`~howso.utilities.infer_feature_attributes` sets the ``allow_null`` parameter depending on whether the
-original data contains nulls. This controls whether predictions can also contains nulls. In order to override the inferred value,
+The feature attributes map produced by :py:func:`~howso.utilities.infer_feature_attributes` sets the ``allow_null`` parameter, which controls
+whether predictions can also contains nulls. For DataFrames it is inferred as ``True`` even when the data contain no nulls; ``nulls_observed``
+records whether nulls were seen. In order to override the inferred value,
 the ``allow_null`` parameter in the feature attributes map can be manually configured as shown below. Additionally, in the case of predictions,
-:py:meth:`Trainee.react` also supports an `allow_null` parameter.
+:py:meth:`Trainee.react` also supports an `allow_nulls` parameter.
 
 .. code:: python
 

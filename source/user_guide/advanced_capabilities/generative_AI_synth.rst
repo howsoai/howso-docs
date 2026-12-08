@@ -48,7 +48,7 @@ Concepts & Terminology
 
 - *What is a common use case for Engine's generative AI capabilities?*
 
-  Synthetic Data Generation: Propose new data points that follow the patterns of your original data, but are completely distinct. Use conviction to tune how similar or dissimilar the
+  Synthetic Data Generation: Propose new data points that follow the patterns of your original data, but are new cases rather than copies of original records. Use conviction to tune how similar or dissimilar the
   synthetic data is from your original data.
 
 How-To Guide
@@ -76,7 +76,7 @@ prediction for a test case in a :py:meth:`Trainee.react` call.
     result = trainee.react(
       contexts=test_case[context_features],
       context_features=context_features,
-      action_features=action_feature,
+      action_features=action_features,
       desired_conviction = 10 # Needed for generative analysis
     )
 
@@ -100,7 +100,7 @@ create.
     # Synthesize
     synth = trainee.react(
       action_features=df.columns.tolist(), # What features to generate? In this case, the same features as the original data
-      desired_conviction=10, # Set at synthesizer's default desired conviction value
+      desired_conviction=5, # Set at synthesizer's default desired conviction value
       generate_new_cases='always', # Indicates that we always want to create entirely new cases from the original data
       num_cases_to_generate=len(df) # Number of new points to generate? In this case, the same number as the original data
     )
@@ -133,7 +133,7 @@ Complete Code
     action_features = ['target']
     context_features = features.get_names(without=action_features)
 
-     trainee = Trainee(features=features)
+    trainee = Trainee(features=features)
 
     trainee.train(df)
 
@@ -154,7 +154,7 @@ Complete Code
     # Synthesize
     synth = trainee.react(
         action_features=df.columns.tolist(), # What features to generate? In this case, the same features as the original data
-        desired_conviction=10, # Set at synthesizer's default desired conviction value
+        desired_conviction=5, # Set at synthesizer's default desired conviction value
         generate_new_cases='always', # Indicates that we always want to create entirely new cases from the original data
         num_cases_to_generate=len(df) # Number of new points to generate? In this case, the same number as the original data
     )

@@ -19,7 +19,7 @@ Prerequisite
 ------------
 
 - You've successfully :doc:`installed Howso Engine <../../getting_started/installing>`
-- You have an understanding of Howso's :doc:`basic workflow <../basic_capabilities/standard_workflow>`
+- You have an understanding of Howso's :doc:`basic workflow <../basic_capabilities/basic_workflow>`
 
 Data
 ----
@@ -70,7 +70,7 @@ Define Derived Feature Code
 Derived features use code that is similar to https://github.com/howsoai/amalgam to define a
 relationship. Then, rather than predicting, the feature will be derived according to that code.
 
-To do this, we create a partial `feature attributes` dictionary which will be fed to
+To do this, we create a partial `feature attributes` dictionary which will be applied to the output of
 :func:`~howso.utilities.infer_feature_attributes`. In the partial `feature attributes`
 dictionary, we define the derived feature code which instructs Engine in how to derive
 the ``end`` feature as a function of the ``start`` and ``duration`` features.
@@ -81,6 +81,7 @@ the ``end`` feature as a function of the ``start`` and ``duration`` features.
         'end': {
             'derived_feature_code': "(+ (call value {feature \"start\"}) (call value {feature \"duration\"}))",
         }
+    }
 
 
 The derived feature code that we use, ``(+ (call value {feature "start"}) (call value {feature "duration"}))``
@@ -94,10 +95,11 @@ and characteristics of the data.
 
 .. code-block:: python
 
-    features = infer_feature_attributes(df, features=partial_features)
+    features = infer_feature_attributes(df)
+    features['end'].update(partial_features['end'])
 
 
-By supplying the partial feature attributes we defined in step 2, the derived feature code will
+By applying the partial feature attributes we defined in step 2, the derived feature code will
 be populated for the ``end`` feature.
 
 Note: all derived features will have a feature attribute of ``computed`` set to true automatically to
@@ -162,6 +164,15 @@ The code from all of the steps in this guide is combined below:
     df = pd.read_parquet('data/dates_generated.parquet')
 
     df
+
+    partial_features = {
+        'end': {
+            'derived_feature_code': "(+ (call value {feature \"start\"}) (call value {feature \"duration\"}))",
+        }
+    }
+
+    features = infer_feature_attributes(df)
+    features['end'].update(partial_features['end'])
 
     trainee = Trainee(features=features)
     trainee.train(df)

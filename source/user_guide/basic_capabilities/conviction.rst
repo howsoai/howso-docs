@@ -8,7 +8,7 @@ Conviction
 
 Objectives: what you will take away
 -----------------------------------
-- **How-To** retrieve familiarity, similarity, and prediction residual conviction metrics.
+- **How-To** retrieve familiarity, similarity, and residual conviction metrics.
 
 Prerequisites: before you begin
 -------------------------------
@@ -78,16 +78,16 @@ computed and created features are prepended with . to separate them from origina
 .. code-block:: python
 
     trainee.react_into_features(similarity_conviction=True)
-    saimilarity_conviction = trainee.get_cases(
+    similarity_conviction = trainee.get_cases(
         session=trainee.active_session,
         features=['.similarity_conviction']
     )
 
 
-:ref:`residual_conviction`
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+:ref:`prediction_residual_conviction`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-:ref:`residual_conviction` is accessed through :py:meth:`Trainee.react` and measures how noisy a feature is relative
+:ref:`prediction_residual_conviction` is accessed through :py:meth:`Trainee.react` and measures how noisy a feature is relative
 to the expected level of noise for that feature.
 
 .. code-block:: python
@@ -125,7 +125,7 @@ The code from all of the steps in this guide is combined below:
     trainee.train(df)
     trainee.analyze()
 
-   trainee.react_into_features(
+    trainee.react_into_features(
         familiarity_conviction_addition=True,
         familiarity_conviction_removal=True
     )
