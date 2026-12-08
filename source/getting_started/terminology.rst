@@ -108,8 +108,9 @@ Prediction contributions is the measured difference between a prediction in an a
 or case (Case Prediction Contributions) is considered versus not considered. When Feature Prediction Contributions is applied in
 a robust fashion, the result is a Banzhaf value, a measure closely related to the commonly used SHAP feature importance
 measure that weights every combination of the other features equally. A further difference is
-that SHAP is an exact value of a model (which itself is just an approximation of the data) whereas robust contribution is an
-approximation of the feature importance of the relationships expressed in the data.
+that SHAP values explain a fitted model and inherit its biases, whereas robust contributions remove features from queries
+against the trained data itself, so two equally informative correlated features both register as informative. Robust
+contributions are estimated from a random sample of feature combinations rather than computed over every combination.
 
 .. _ac:
 
@@ -123,9 +124,10 @@ or case (Case Accuracy Contributions) is considered versus not considered.
 Robust
 ------
 
-A feature or case contribution that is robust means that it is computed over the power set of possible
-combinations of features or cases, as approximated by a uniform distribution. For prediction contributions, robust means
-it is a Banzhaf value, which is closely related to the well-known SHAP values but weights every combination equally.
+A feature or case contribution that is robust is averaged over combinations of the other features or cases, sampled
+uniformly from the power set so that every combination is equally likely. For feature prediction and accuracy contributions,
+robust means the result estimates a Banzhaf value, which is closely related to the well-known SHAP values but weights every
+combination equally.
 
 .. _relavant_features:
 
