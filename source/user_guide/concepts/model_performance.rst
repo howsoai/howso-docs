@@ -42,7 +42,8 @@ Global prediction performance
 
 Global performance is calculated by Howso internally using a leave one out approach, with bootstrap aggregation over 1,000 of the
 datapoints trained into the trainee by default (every datapoint when there are 1,000 or fewer), that is called by the :meth:`~Trainee.react_aggregate` method. By setting ``prediction_stats`` to `True` in the
-``details`` parameter, you can retrieve global performance stats.
+``details`` parameter, you can retrieve global performance stats. The ``num_samples`` parameter sets how many datapoints are
+sampled, and setting ``sample_with_replacement`` to `False` evaluates each datapoint at most once.
 
 **Available Stats**
 
