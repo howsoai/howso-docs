@@ -1,5 +1,5 @@
 # Howso packages are needed only to generate documentation
-howso-engine[scikit]
+howso-engine[scikit]>=72.0
 # Sphinx dependencies
 setuptools~=81.0.0
 jinja2
